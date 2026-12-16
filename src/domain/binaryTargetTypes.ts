@@ -28,6 +28,7 @@ export const BINARY_ARCHITECTURES = [
   "arm",
   "arm64",
   "arm64_32",
+  "loongarch",
   "mips",
   "6502",
   "riscv",
@@ -90,6 +91,7 @@ export type PeCodeViewRecord = PeCodeViewPath & {
 };
 
 export const ELF_METADATA_ARCHITECTURES = [
+  "loongarch",
   "mips",
   "riscv",
   "powerpc",
@@ -151,6 +153,33 @@ export const isRecordlessLegacyMipsExecHeader = (
       0
   );
 };
+
+/**
+ * Declared LoongArch floating-point argument ABI from `e_flags` bits 0-2.
+ * `unspecified` means the modifier is zero; `reserved` covers 4-7, which the
+ * psABI leaves undefined.
+ */
+export type LoongArchFloatAbi =
+  | "soft"
+  | "single"
+  | "double"
+  | "unspecified"
+  | "reserved";
+
+/**
+ * Raw LoongArch ELF declarations; family recognition does not establish that a
+ * provider models this floating-point ABI or object ABI version.
+ */
+export interface LoongArchElfMetadata extends ElfFamilyMetadata {
+  readonly floatAbi: LoongArchFloatAbi;
+  /**
+   * `EF_LARCH_OBJABI_V1` (0x40) selects object ABI v1; its absence is object
+   * ABI v0. The flag never marks v0 explicitly.
+   */
+  readonly objectAbiVersion: 0 | 1;
+  /** Declared `e_flags` bits outside the fields above. */
+  readonly undeclaredFlags: number;
+}
 
 export interface MipsElfMetadata extends ElfFamilyMetadata {
   readonly abiFlags?: MipsAbiFlags | null;
@@ -328,6 +357,10 @@ type ElfFamilyTarget<Architecture extends BinaryArchitecture> =
   };
 
 export type BinaryTarget =
+  | (ElfFamilyTarget<"loongarch"> & {
+      /** Declared ABI fields; family identity alone selects no language. */
+      readonly loongarch: LoongArchElfMetadata;
+    })
   | (ElfFamilyTarget<"mips"> & { readonly mips: MipsElfMetadata })
   | (ElfFamilyTarget<"arm"> & { readonly arm: ArmElfMetadata })
   | (ElfFamilyTarget<"riscv"> & { readonly riscv: RiscvElfMetadata })
