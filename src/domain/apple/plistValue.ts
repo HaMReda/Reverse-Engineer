@@ -16,7 +16,12 @@ const jsonScalarSchema = z.union([
 
 export const MAX_PLIST_DEPTH = 128;
 
-export const MAX_NATIVE_PLIST_NESTING_DEPTH = MAX_JSON_DEPTH - 3;
+/**
+ * Reserve typed scalar fields, the report value, Evidence.normalized_result,
+ * and up to five levels added by the deepest Info.plist interpretation
+ * embedding (a malformed ATS exception raw_value or undocumented value).
+ */
+export const MAX_NATIVE_PLIST_NESTING_DEPTH = MAX_JSON_DEPTH - 8;
 
 const plistNestingLimitMessage = (maximumDepth = MAX_PLIST_DEPTH): string =>
   `Plist exceeds ${String(maximumDepth)} nesting levels. This release has no runtime override for this ${String(maximumDepth)}-level nesting allowance.`;
