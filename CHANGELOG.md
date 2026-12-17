@@ -22,6 +22,8 @@
 
 - Identify Fortran toolchains from corroborating GNU, Intel and LLVM Flang markers, preserving unknown versions and ambiguous language evidence. [#16822](https://github.com/morluto/rea/pull/16822). Thanks @thehobbit85.
 
+- Inventory and extract SquashFS 4.0 images offline. Count decoded fragment bytes against expansion limits, including unused tails and work repeated after cache eviction. [#15722](https://github.com/morluto/rea/pull/15722). Thanks @mvanhorn.
+
 - Accept Wireshark 5 alongside Wireshark 4 for recorded packet analysis, retaining the existing capability and version checks. [#16699](https://github.com/morluto/rea/pull/16699). Thanks @anant8140.
 
 - Inspect and extract classic Mac PEF containers while keeping loader strings distinct from occupied tables and preserving ignored size fields on non-instantiated sections. [#15140](https://github.com/morluto/rea/pull/15140). Thanks @mvanhorn. Honor the selected expanded-byte allowance for every readable section occurrence.
