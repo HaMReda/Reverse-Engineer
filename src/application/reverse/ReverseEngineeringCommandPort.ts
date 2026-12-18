@@ -4,6 +4,14 @@ import type { Result } from "../../domain/result.js";
 import type {
   ObjdumpSelection,
   ProviderVersionProbe,
+  Radare2InspectInput,
+  Radare2Input,
+  Rabin2Input,
+  Radiff2Input,
+  Rafind2Input,
+  Rahash2Input,
+  Rasign2Input,
+  Rasm2Input,
   RizinInput,
 } from "../../domain/reverseEngineering.js";
 
@@ -21,6 +29,7 @@ export interface ReverseEngineeringProviderCommand {
   readonly limitations?: readonly string[];
   readonly rejection?: (stderr: string) => CommandRejection | undefined;
   readonly environmentOverrides?: Readonly<NodeJS.ProcessEnv>;
+  readonly dependencyProbe?: { readonly command: string };
   readonly versionProbe?: ProviderVersionProbe;
 }
 
@@ -41,4 +50,14 @@ export type ReverseEngineeringCommandSelection = Result<
 export interface ReverseEngineeringCommandPort {
   objdump(input: ObjdumpSelection): ReverseEngineeringCommandSelection;
   rizin(input: RizinInput): ReverseEngineeringCommandSelection;
+  radare2(input: Radare2Input): ReverseEngineeringCommandSelection;
+  radare2Inspect(
+    input: Radare2InspectInput,
+  ): ReverseEngineeringCommandSelection;
+  radiff2(input: Radiff2Input): ReverseEngineeringCommandSelection;
+  rabin2(input: Rabin2Input): ReverseEngineeringCommandSelection;
+  rasm2(input: Rasm2Input): ReverseEngineeringCommandSelection;
+  rafind2(input: Rafind2Input): ReverseEngineeringCommandSelection;
+  rahash2(input: Rahash2Input): ReverseEngineeringCommandSelection;
+  rasign2(input: Rasign2Input): ReverseEngineeringCommandSelection;
 }
