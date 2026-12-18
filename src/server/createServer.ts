@@ -236,6 +236,7 @@ export const createServer = (
     debPackage,
     mavenGradleMetadata,
     dwarfUnits,
+    visualBasic,
     nativeToolchain,
     elfDependencies,
     webNetworkCapture,
@@ -438,6 +439,7 @@ export const createServer = (
         firmwareArchitectureCandidates,
         recordedCrash,
         dwarfUnits,
+        visualBasic,
         nativeToolchain,
         elfDependencies,
       });
