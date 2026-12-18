@@ -39,6 +39,7 @@ export const UNIT_LAYERS = Object.freeze(
       "apkSignature",
       "apktool",
       "artifacts",
+      "binaryNinjaHeadless",
       "browser",
       "captures",
       "cutter",
@@ -330,6 +331,10 @@ export const ENTRY_FILES = Object.freeze(
         "sourceMaps/SourceMapDecoder.ts",
       ],
       jeb: ["JebMcpConnection.ts", "JebProvider.ts", "JebProviderIdentity.ts"],
+      binaryNinjaHeadless: [
+        "BinaryNinjaHeadlessProvider.ts",
+        "BinaryNinjaHeadlessProviderCapabilities.ts",
+      ],
       kuna: ["KunaDoctor.ts", "KunaProvider.ts", "KunaProviderMetadata.ts"],
       model: ["ModelArtifactProvider.ts", "ModelArtifactProviderIdentity.ts"],
       native: [
